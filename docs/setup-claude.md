@@ -7,7 +7,7 @@ Social media studio (powered by So-me Studio) runs as a remote **Streamable HTTP
 | Claude plugin and Claude directory connector | `https://api.so-me.studio/mcp/claude` | OAuth in the browser |
 | Developers who need the full tool catalog | `https://api.so-me.studio/mcp` | `X-API-Key` header |
 
-`/mcp/claude` carries the 28 posting tools listed in [tools.md](tools.md). You need a So-me Studio account with API/MCP access and social accounts connected in So-me Studio.
+`/mcp/claude` carries the 78 tools listed in [tools.md](tools.md). You need a So-me Studio account with API/MCP access and social accounts connected in So-me Studio.
 
 ## Option 1: Install from the Claude directory
 

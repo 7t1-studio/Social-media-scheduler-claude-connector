@@ -6,9 +6,9 @@ The Claude directory connector and the Claude plugin both use the posting endpoi
 https://api.so-me.studio/mcp/claude
 ```
 
-It carries the same 28 tools as the `/mcp/posting` endpoint that the ChatGPT and Grok plugins use, and it signs in with OAuth. The server enforces this allowlist for both `tools/list` and `tools/call`. Every tool has a `title`; read tools carry `readOnlyHint: true` and every tool that changes data carries `destructiveHint: true`, so Claude asks for approval before it runs a write.
+It carries the same 78 tools as the `/mcp/posting` endpoint that the ChatGPT and Grok plugins use, and it signs in with OAuth. The server enforces this allowlist for both `tools/list` and `tools/call`. Every tool has a `title`; read tools carry `readOnlyHint: true` and every tool that changes data carries `destructiveHint: true`, so Claude asks for approval before it runs a write.
 
-Not on this endpoint: analytics, inbox, post comments, approvals, team, billing, account administration, webhooks, Reddit, Google Business Profile, and every AI image or video tool. The developer endpoint with the full catalog is described in [setup-claude.md](setup-claude.md). Full product reference: https://docs.so-me.studio/mcp/tools
+Not on this endpoint: team management (invites, roles, removal), billing, account administration, webhooks, Reddit, Google Business Profile, and every AI image or video tool. The developer endpoint with the full catalog is described in [setup-claude.md](setup-claude.md). Full product reference: https://docs.so-me.studio/mcp/tools
 
 ## Tools
 
@@ -42,6 +42,54 @@ Not on this endpoint: analytics, inbox, post comments, approvals, team, billing,
 | Destinations | `list_discord_channels` | List Discord Channels | Read |
 | Destinations | `list_slack_channels` | List Slack Channels | Read |
 | Destinations | `get_tiktok_creator_info` | Get Tiktok Creator Info | Read |
+| Approvals | `list_approvals` | List Approvals | Read |
+| Approvals | `approve_post` | Approve Post | Write |
+| Approvals | `reject_post` | Reject Post | Write |
+| Approvals | `update_review_comment` | Update Review Comment | Write |
+| Approvals | `resubmit_post` | Resubmit Post | Write |
+| Team notes | `list_post_comments` | List Post Team Notes | Read |
+| Team notes | `add_post_comment` | Add Post Team Note | Write |
+| Team notes | `update_post_comment` | Update Post Team Note | Write |
+| Team notes | `delete_post_comment` | Delete Post Team Note | Write |
+| Team notes | `mark_comments_as_read` | Mark Post Team Notes As Read | Write |
+| Team | `list_team_members` | List Team Members | Read |
+| Platform Sync | `get_platform_sync_overview` | Get Platform Sync Overview | Read |
+| Platform Sync | `get_platform_sync_history` | Get Platform Sync History | Read |
+| Platform Sync | `create_platform_sync_rule` | Create Platform Sync Rule | Write |
+| Platform Sync | `update_platform_sync_rule` | Update Platform Sync Rule | Write |
+| Platform Sync | `pause_platform_sync_rule` | Pause Platform Sync Rule | Write |
+| Platform Sync | `resume_platform_sync_rule` | Resume Platform Sync Rule | Write |
+| Platform Sync | `delete_platform_sync_rule` | Delete Platform Sync Rule | Write |
+| Platform Sync | `retry_platform_sync_delivery` | Retry Platform Sync Copy | Write |
+| Platform Sync | `cancel_platform_sync_delivery` | Cancel Platform Sync Copy | Write |
+| Auto-share | `list_auto_share_sources` | List Auto-share Sources | Read |
+| Auto-share | `get_auto_share_source_options` | Get Auto-share Source Options | Read |
+| Auto-share | `list_auto_share_rules` | List Auto-share Rules | Read |
+| Auto-share | `get_auto_share_rule_items` | Get Auto-share Rule Items | Read |
+| Auto-share | `create_auto_share_rule` | Create Auto-share Rule | Write |
+| Auto-share | `update_auto_share_rule` | Update Auto-share Rule | Write |
+| Auto-share | `set_auto_share_rule_enabled` | Turn Auto-share Rule On or Off | Write |
+| Auto-share | `run_auto_share_rule_now` | Run Auto-share Rule Now | Write |
+| Auto-share | `delete_auto_share_rule` | Delete Auto-share Rule | Write |
+| Analytics | `get_analytics_overview` | Get Analytics Overview | Read |
+| Analytics | `get_top_posts` | Get Top Posts | Read |
+| Analytics | `get_account_analytics` | Get Account Analytics | Read |
+| Analytics | `get_account_content_analytics` | Get Account Content Analytics | Read |
+| Analytics | `get_post_analytics` | Get Post Analytics | Read |
+| Inbox | `get_inbox_overview` | Get Inbox Overview | Read |
+| Inbox | `list_conversations` | List Conversations | Read |
+| Inbox | `get_messages` | Get Messages | Read |
+| Inbox | `search_inbox_messages` | Search Inbox Messages | Read |
+| Inbox | `list_saved_replies` | List Saved Replies | Read |
+| Inbox | `reply_to_conversation` | Reply To Conversation | Write |
+| Inbox | `send_private_reply` | Send Private Reply | Write |
+| Inbox | `react_to_message` | React To Message | Write |
+| Inbox | `hide_inbox_message` | Hide Inbox Message | Write |
+| Inbox | `edit_inbox_message` | Edit Inbox Message | Write |
+| Inbox | `delete_inbox_message` | Delete Inbox Message | Write |
+| Inbox | `update_conversation` | Update Conversation | Write |
+| Inbox | `assign_conversation` | Assign Conversation | Write |
+| Inbox | `update_conversations_bulk` | Update Conversations In Bulk | Write |
 
 `list_accounts` and `get_account` return a per-account `capabilities` object (`firstComment`, `firstCommentMaxLength`, `threads`, `threadPartMaxLength`). Read it before you promise a first comment or a chain.
 
