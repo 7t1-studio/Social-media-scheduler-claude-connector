@@ -1,7 +1,7 @@
 {
   "name": "so-me-studio",
   "displayName": "Social media studio",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Draft, publish, and schedule social posts with images, videos, thread chains, and automatic first comments on the social accounts connected to your So-me Studio workspace. Also handles post approvals, Platform Sync and Auto-share rules, analytics, and inbox and comment replies.",
   "author": {
     "name": "7t1 Studio / So-me Studio",

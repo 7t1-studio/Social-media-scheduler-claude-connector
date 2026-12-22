@@ -22,7 +22,7 @@ Sources: [Publish to the directory](https://claude.com/docs/directory/publish) Â
 
 ## Scope decision (2026-10-10)
 
-The Claude listing uses the **posting** tool set: the same 78 tools as the ChatGPT and Grok plugins, served at `https://api.so-me.studio/mcp/claude`. `/mcp/posting` cannot be used for Claude, because it answers unauthenticated requests with HTTP `200` (OpenAI's per-tool auth pattern) and Claude starts sign-in only on `401`. `/mcp/directory` (193 tools) was not chosen: it carries workspace-admin, API-key, webhook, and billing tools and 55 write tools without `destructiveHint`. Display name: **Social media studio**. Reviewer account: the same account as the ChatGPT review.
+The Claude listing uses the **posting** tool set: the same 79 tools as the ChatGPT and Grok plugins, served at `https://api.so-me.studio/mcp/claude`. `/mcp/posting` cannot be used for Claude, because it answers unauthenticated requests with HTTP `200` (OpenAI's per-tool auth pattern) and Claude starts sign-in only on `401`. `/mcp/directory` (193 tools) was not chosen: it carries workspace-admin, API-key, webhook, and billing tools and 55 write tools without `destructiveHint`. Display name: **Social media studio**. Reviewer account: the same account as the ChatGPT review.
 
 ## Submission 1 â€” MCP connector
 

@@ -26,7 +26,7 @@ Example prompts:
 
 ## What it can do
 
-The connector exposes 78 tools. The full list and every posting option are in [docs/tools.md](docs/tools.md).
+The connector exposes 79 tools. The full list and every posting option are in [docs/tools.md](docs/tools.md).
 
 - **Posts and scheduling**: create, edit, schedule, reschedule, unschedule, retry, and delete posts; review the posting calendar and publication status.
 - **Drafts**: save, edit, and convert drafts into posts.
@@ -39,7 +39,7 @@ The connector exposes 78 tools. The full list and every posting option are in [d
 - **Analytics**: every account at a glance, top posts, one account's numbers and posts, and how one post did.
 - **Inbox and comments**: what is waiting, read and search conversations, reply, react, send a private reply, hide, edit, or delete, and resolve or assign conversations.
 
-It does not cover team management, billing settings, webhooks, Reddit or Google Business Profile posting, or AI image and video generation.
+It does not cover team management, billing settings, webhooks, Reddit posting, or AI image and video generation.
 
 ## What runs and where your data goes
 
