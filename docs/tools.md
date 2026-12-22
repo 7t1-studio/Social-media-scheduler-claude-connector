@@ -6,9 +6,9 @@ The Claude directory connector and the Claude plugin both use the posting endpoi
 https://api.so-me.studio/mcp/claude
 ```
 
-It carries the same 78 tools as the `/mcp/posting` endpoint that the ChatGPT and Grok plugins use, and it signs in with OAuth. The server enforces this allowlist for both `tools/list` and `tools/call`. Every tool has a `title`; read tools carry `readOnlyHint: true` and every tool that changes data carries `destructiveHint: true`, so Claude asks for approval before it runs a write.
+It carries the same 79 tools as the `/mcp/posting` endpoint that the ChatGPT and Grok plugins use, and it signs in with OAuth. The server enforces this allowlist for both `tools/list` and `tools/call`. Every tool has a `title`; read tools carry `readOnlyHint: true` and every tool that changes data carries `destructiveHint: true`, so Claude asks for approval before it runs a write.
 
-Not on this endpoint: team management (invites, roles, removal), billing, account administration, webhooks, Reddit, Google Business Profile, and every AI image or video tool. The developer endpoint with the full catalog is described in [setup-claude.md](setup-claude.md). Full product reference: https://docs.so-me.studio/mcp/tools
+Not on this endpoint: team management (invites, roles, removal), billing, account administration, webhooks, Reddit, and every AI image or video tool. The developer endpoint with the full catalog is described in [setup-claude.md](setup-claude.md). Full product reference: https://docs.so-me.studio/mcp/tools
 
 ## Tools
 
@@ -42,6 +42,7 @@ Not on this endpoint: team management (invites, roles, removal), billing, accoun
 | Destinations | `list_discord_channels` | List Discord Channels | Read |
 | Destinations | `list_slack_channels` | List Slack Channels | Read |
 | Destinations | `get_tiktok_creator_info` | Get Tiktok Creator Info | Read |
+| Destinations | `list_gmb_locations` | List Google Business Profile Locations | Read |
 | Approvals | `list_approvals` | List Approvals | Read |
 | Approvals | `approve_post` | Approve Post | Write |
 | Approvals | `reject_post` | Reject Post | Write |

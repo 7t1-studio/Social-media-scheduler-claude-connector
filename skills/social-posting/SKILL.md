@@ -5,7 +5,7 @@ description: Draft, publish, schedule, and manage social media posts through Soc
 
 # Social media studio posting
 
-Social media studio is the plugin for So-me Studio. It works through the plugin's `so-me-studio` connector at `https://api.so-me.studio/mcp/claude`, which exposes 78 tools. Discover the available tools and their live schemas before calling them.
+Social media studio is the plugin for So-me Studio. It works through the plugin's `so-me-studio` connector at `https://api.so-me.studio/mcp/claude`, which exposes 79 tools. Discover the available tools and their live schemas before calling them.
 
 The connector signs in with OAuth. If its tools are missing or a call fails because the connector is not connected, ask the user to connect Social media studio: on claude.ai and in Cowork from the plugin's **Connectors** tab, in Claude Code with `/mcp`. The user needs an existing So-me Studio account with API/MCP access and connected social accounts. Never ask for passwords, API keys, or tokens in the conversation.
 
@@ -43,7 +43,7 @@ Each destination counts text its own way: X weighs every link as 23 and an emoji
 
 For YouTube, get the user's intended visibility before publication and explicitly pass `metaData.visibility` as `private`, `unlisted`, or `public`. `privacyStatus` is also accepted; if both are supplied they must agree. Put the video title in `text` or `metaData.title`, and its separate description in `description` or `metaData.description`. Never broaden a private request. Confirm `POSTED` and the returned privacy, title, and description; `get_post` contains the saved publication response, not a fresh lookup of later changes made in YouTube Studio.
 
-Use the read-only destination tools before composing platform-specific `metaData`; never invent destination IDs or privacy options. For Pinterest, use `list_pinterest_boards` and pass the selected `boardId`. For Discord and Slack, use `list_discord_channels` or `list_slack_channels` and pass `discordChannelIds` or `slackChannelIds`. Reddit and Google Business Profile are not supported by this connector. Do not offer them as destinations, even if an existing account or a media-rules response mentions them. Preserve the user's selection and ask when several possible destinations remain ambiguous. This plugin selects existing destinations; it does not create boards or manage accounts.
+Use the read-only destination tools before composing platform-specific `metaData`; never invent destination IDs or privacy options. For Pinterest, use `list_pinterest_boards` and pass the selected `boardId`. For Discord and Slack, use `list_discord_channels` or `list_slack_channels` and pass `discordChannelIds` or `slackChannelIds`. For Google Business Profile, use `list_gmb_locations` and set `metaData.gmbLocationId` to the chosen location's id; a post goes to one location. Reddit is not supported by this connector. Do not offer it as a destination, even if an existing account or a media-rules response mentions it. Preserve the user's selection and ask when several possible destinations remain ambiguous. This plugin selects existing destinations; it does not create boards or manage accounts.
 
 For TikTok, never guess the privacy level. TikTok rejects every post that carries none, and only the creator may choose one.
 
@@ -123,4 +123,4 @@ The backend accepts at most 20 files per request; platform limits can be lower. 
 
 ## Scope
 
-This plugin covers posting (text, image, and video posts and drafts, thread chains, the automatic first comment, TikTok options, media upload and library lookup, media checks, account lookup, calendar review, edits, rescheduling, cancellation, and requested deletion or retry), post approvals, the team's notes on posts, Platform Sync, Auto-share, analytics, and the inbox and comments. The connector serves exactly these 78 tools. Team management (invites, roles, removal), billing, webhooks, and AI image or video generation are outside its scope; say so when the user asks for them.
+This plugin covers posting (text, image, and video posts and drafts, thread chains, the automatic first comment, TikTok options, media upload and library lookup, media checks, account lookup, calendar review, edits, rescheduling, cancellation, and requested deletion or retry), post approvals, the team's notes on posts, Platform Sync, Auto-share, analytics, and the inbox and comments. The connector serves exactly these 79 tools. Team management (invites, roles, removal), billing, webhooks, and AI image or video generation are outside its scope; say so when the user asks for them.
