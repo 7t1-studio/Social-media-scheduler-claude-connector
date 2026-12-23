@@ -61,7 +61,7 @@ So-me Studio's privacy policy is at [so-me.studio/privacy-policy](https://so-me.
 
 ## For developers
 
-The plugin and the Claude directory connector use the posting endpoint `https://api.so-me.studio/mcp/claude` with OAuth. Developers who need the full So-me Studio tool catalog can connect `https://api.so-me.studio/mcp` with an API key instead; see [docs/setup-claude.md](docs/setup-claude.md) and [config/](config/).
+The plugin and the Claude directory connector use the posting endpoint `https://api.so-me.studio/mcp/claude` with OAuth.
 
 | Path | Purpose |
 |------|---------|
