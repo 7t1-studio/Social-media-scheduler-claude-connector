@@ -12,7 +12,7 @@ When you connect Social media studio in Claude (through the plugin, the director
 
 - Tool calls go to `https://api.so-me.studio/mcp/claude` over HTTPS and run as your signed-in user (OAuth 2.0 with PKCE). No API key or secret is stored in the plugin.
 - A tool call carries only the arguments Claude passes to that tool. The plugin does not read your Claude conversation history, memory, or files, except a local image or video you ask Claude to upload.
-- When you ask Claude to upload a local file, the plugin's helper script sends that file's bytes directly to a short-lived presigned upload URL for So-me Studio's Cloudflare R2 storage. It sends no credentials there.
+- When you ask Claude to upload a local file, Claude sends that file's bytes directly to a short-lived presigned upload URL for So-me Studio's Cloudflare R2 storage. It sends no credentials there.
 - When you publish, So-me Studio sends the post to the social platforms you choose, through the accounts you connected.
 - So-me Studio processes MCP traffic to run the tools, to enforce plan limits, credits, and rate limits, and for security logging.
 - So-me Studio does not use your social content from MCP calls to train third-party foundation models.

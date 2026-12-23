@@ -8,7 +8,6 @@ This repository is the Claude plugin: one skill that teaches Claude the posting 
 
 - A So-me Studio account with API/MCP access. Your workspace plan and credits decide what you can do.
 - Social accounts already connected in So-me Studio.
-- Python 3, only if you want Claude to upload local files for you. You can always pick media that is already in your So-me Studio library instead.
 
 ## Use it
 
@@ -44,9 +43,10 @@ It does not cover team management, billing settings, webhooks, Reddit posting, o
 ## What runs and where your data goes
 
 - **The connector** sends Claude's tool calls to So-me Studio's MCP server at `https://api.so-me.studio/mcp/claude` over HTTPS. Each call carries only the arguments Claude passes to the tool, such as post text, schedule times, account IDs, and media file IDs. The server acts as your signed-in user in your own workspace.
-- **The upload helper** (`skills/social-posting/scripts/upload_media.py`) runs only when Claude uploads a local file for you. It reads the file you chose and sends its bytes with an HTTP `PUT` to the short-lived presigned URL that So-me Studio returned for its own Cloudflare R2 storage account (`8ceee95d15684ff4afd5e8f0d84e4913.r2.cloudflarestorage.com`). It refuses any other destination, including other R2 accounts, and any port other than 443, and it refuses any file whose leading bytes are not an image or video of the declared kind, so it cannot send documents, keys, or other files. It sends no So-me Studio credentials, follows no redirects, and uses only the Python standard library. Its tests are in `tests/test_upload_media.py`.
+- **Local file uploads** happen only when you ask Claude to upload an image or video. Claude sends that file's bytes with an HTTPS `PUT` to the short-lived presigned URL that So-me Studio returned for its own Cloudflare R2 storage account (`8ceee95d15684ff4afd5e8f0d84e4913.r2.cloudflarestorage.com`). The skill tells Claude to send only the image or video files you chose, only to that URL, with no So-me Studio credentials and without following redirects. If Claude cannot reach the storage, it gives you a link to upload the file in your browser.
 - **Publishing** sends your post to the social platforms you choose, through the accounts you connected in So-me Studio.
-- The plugin itself stores nothing. The skill tells Claude to delete the temporary upload plan after use. The plugin reads no Claude conversation history, memory, or files other than the media files you ask it to upload.
+- The plugin itself stores nothing. The plugin reads no Claude conversation history, memory, or files other than the media files you ask it to upload.
+- The plugin contains no scripts or programs, only text and images.
 - The plugin contains no API keys or secrets. Sign-in uses OAuth 2.0 with PKCE.
 
 ## Privacy policy
@@ -67,7 +67,7 @@ The plugin and the Claude directory connector use the posting endpoint `https://
 |------|---------|
 | `.claude-plugin/plugin.json` | Plugin manifest and directory listing fields |
 | `.mcp.json` | Connector entry for the hosted MCP server |
-| `skills/social-posting/` | The posting skill and its upload helper |
+| `skills/social-posting/` | The posting skill |
 | `assets/` | Plugin icon |
 | `docs/` | Tool reference, setup guides, listing copy, and the submission checklist |
 

@@ -137,7 +137,7 @@ The portal reads these from the repository, so edit the files and validate again
 | Question | Answer |
 |----------|--------|
 | Does the plugin read or store personal data? | It stores nothing itself. Through its connector it reads and changes data in the user's own So-me Studio workspace: posts, drafts, media files, and the names of connected social accounts. |
-| Does it send data to services other than its declared connectors? | Only media bytes: when the user asks Claude to upload a local image or video, the bundled helper sends that file with an HTTP PUT to the presigned upload URL that the So-me Studio connector returned (So-me Studio's Cloudflare R2 storage). Nothing else leaves through the plugin. |
+| Does it send data to services other than its declared connectors? | Only media bytes: when the user asks Claude to upload a local image or video, Claude sends that file with an HTTP PUT to the presigned upload URL that the So-me Studio connector returned (So-me Studio's Cloudflare R2 storage). Nothing else leaves through the plugin. |
 | How long does it keep data? | The plugin keeps no data. The temporary upload plan is deleted after use. So-me Studio's retention is described at https://so-me.studio/privacy-policy. |
 | Is it intended for people under 18? | No. |
 
