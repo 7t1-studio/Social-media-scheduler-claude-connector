@@ -5,7 +5,7 @@ description: Draft, publish, schedule, and manage social media posts through Soc
 
 # Social media studio posting
 
-Social media studio is the plugin for So-me Studio. It works through the plugin's `so-me-studio` connector at `https://api.so-me.studio/mcp/claude`, which exposes 79 tools. Discover the available tools and their live schemas before calling them.
+Social media studio is the plugin for So-me Studio. It works through the plugin's `so-me-studio` connector at `https://api.so-me.studio/mcp/claude`. Discover the available tools and their live schemas before calling them.
 
 The connector signs in with OAuth. If its tools are missing or a call fails because the connector is not connected, ask the user to connect Social media studio: on claude.ai and in Cowork from the plugin's **Connectors** tab, in Claude Code with `/mcp`. The user needs an existing So-me Studio account with API/MCP access and connected social accounts. Never ask for passwords, API keys, or tokens in the conversation.
 

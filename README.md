@@ -46,7 +46,7 @@ It does not cover team management, billing settings, webhooks, Reddit posting, o
 - **Local file uploads** happen only when you ask Claude to upload an image or video. Claude sends that file's bytes with an HTTPS `PUT` to the short-lived presigned URL that So-me Studio returned for its own Cloudflare R2 storage account (`8ceee95d15684ff4afd5e8f0d84e4913.r2.cloudflarestorage.com`). The skill tells Claude to send only the image or video files you chose, only to that URL, with no So-me Studio credentials and without following redirects. If Claude cannot reach the storage, it gives you a link to upload the file in your browser.
 - **Publishing** sends your post to the social platforms you choose, through the accounts you connected in So-me Studio.
 - The plugin itself stores nothing. The plugin reads no Claude conversation history, memory, or files other than the media files you ask it to upload.
-- The plugin contains no scripts or programs, only text and images.
+- The plugin contains no scripts or programs, only text files.
 - The plugin contains no API keys or secrets. Sign-in uses OAuth 2.0 with PKCE.
 
 ## Privacy policy
@@ -68,7 +68,6 @@ The plugin and the Claude directory connector use the posting endpoint `https://
 | `.claude-plugin/plugin.json` | Plugin manifest and directory listing fields |
 | `.mcp.json` | Connector entry for the hosted MCP server |
 | `skills/social-posting/` | The posting skill |
-| `assets/` | Plugin icon |
 | `docs/` | Tool reference, setup guides, listing copy, and the submission checklist |
 
 ## License
